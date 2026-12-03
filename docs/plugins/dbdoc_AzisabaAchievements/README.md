@@ -4,10 +4,15 @@
 
 | Name | Columns | Comment | Type |
 | ---- | ------- | ------- | ---- |
-| [achievements](achievements.md) | 6 |  | BASE TABLE |
+| [achievements](achievements.md) | 7 |  | BASE TABLE |
+| [achievement_rewards](achievement_rewards.md) | 5 |  | BASE TABLE |
+| [achievement_reward_deliveries](achievement_reward_deliveries.md) | 11 |  | BASE TABLE |
+| [achievement_reward_targets](achievement_reward_targets.md) | 2 |  | BASE TABLE |
 | [achievement_translations](achievement_translations.md) | 4 |  | BASE TABLE |
 | [players](players.md) | 2 |  | BASE TABLE |
-| [player_achievements](player_achievements.md) | 3 |  | BASE TABLE |
+| [player_stats](player_stats.md) | 4 |  | BASE TABLE |
+| [player_unlocks](player_unlocks.md) | 3 |  | BASE TABLE |
+| [stats](stats.md) | 5 |  | BASE TABLE |
 
 ## Relations
 

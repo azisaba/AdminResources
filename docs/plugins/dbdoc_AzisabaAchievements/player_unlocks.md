@@ -1,4 +1,4 @@
-# player_achievements
+# player_unlocks
 
 ## Description
 
@@ -6,15 +6,15 @@
 <summary><strong>Table Definition</strong></summary>
 
 ```sql
-CREATE TABLE `player_achievements` (
+CREATE TABLE `player_unlocks` (
   `player_id` varchar(36) NOT NULL,
   `achievement_id` bigint(20) NOT NULL,
-  `count` bigint(20) NOT NULL,
+  `unlocked_at` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`player_id`,`achievement_id`),
-  KEY `achievement_id` (`achievement_id`),
-  CONSTRAINT `player_achievements_ibfk_1` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`),
-  CONSTRAINT `player_achievements_ibfk_2` FOREIGN KEY (`achievement_id`) REFERENCES `achievements` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+  KEY `player_unlocks_achievement_idx` (`achievement_id`),
+  CONSTRAINT `player_unlocks_ibfk_1` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`),
+  CONSTRAINT `player_unlocks_ibfk_2` FOREIGN KEY (`achievement_id`) REFERENCES `achievements` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
 ```
 
 </details>
@@ -25,26 +25,26 @@ CREATE TABLE `player_achievements` (
 | ---- | ---- | ------- | -------- | -------- | ------- | ------- |
 | player_id | varchar(36) |  | false |  | [players](players.md) |  |
 | achievement_id | bigint(20) |  | false |  | [achievements](achievements.md) |  |
-| count | bigint(20) |  | false |  |  |  |
+| unlocked_at | timestamp | current_timestamp() | false |  |  |  |
 
 ## Constraints
 
 | Name | Type | Definition |
 | ---- | ---- | ---------- |
-| player_achievements_ibfk_1 | FOREIGN KEY | FOREIGN KEY (player_id) REFERENCES players (id) |
-| player_achievements_ibfk_2 | FOREIGN KEY | FOREIGN KEY (achievement_id) REFERENCES achievements (id) |
+| player_unlocks_ibfk_1 | FOREIGN KEY | FOREIGN KEY (player_id) REFERENCES players (id) |
+| player_unlocks_ibfk_2 | FOREIGN KEY | FOREIGN KEY (achievement_id) REFERENCES achievements (id) ON DELETE CASCADE |
 | PRIMARY | PRIMARY KEY | PRIMARY KEY (player_id, achievement_id) |
 
 ## Indexes
 
 | Name | Definition |
 | ---- | ---------- |
-| achievement_id | KEY achievement_id (achievement_id) USING BTREE |
+| player_unlocks_achievement_idx | KEY player_unlocks_achievement_idx (achievement_id) USING BTREE |
 | PRIMARY | PRIMARY KEY (player_id, achievement_id) USING BTREE |
 
 ## Relations
 
-![er](player_achievements.svg)
+![er](player_unlocks.svg)
 
 ---
 
