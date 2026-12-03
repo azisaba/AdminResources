@@ -10,7 +10,7 @@ CREATE TABLE `players` (
   `id` varchar(36) NOT NULL,
   `name` varchar(32) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
 ```
 
 </details>
@@ -19,7 +19,7 @@ CREATE TABLE `players` (
 
 | Name | Type | Default | Nullable | Children | Parents | Comment |
 | ---- | ---- | ------- | -------- | -------- | ------- | ------- |
-| id | varchar(36) |  | false | [player_achievements](player_achievements.md) |  |  |
+| id | varchar(36) |  | false | [player_stats](player_stats.md) [player_unlocks](player_unlocks.md) |  |  |
 | name | varchar(32) |  | false |  |  |  |
 
 ## Constraints

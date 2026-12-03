@@ -9,13 +9,16 @@
 CREATE TABLE `achievements` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `key` varchar(255) NOT NULL,
-  `count` bigint(20) NOT NULL,
+  `stat_id` bigint(20) DEFAULT NULL,
+  `threshold` bigint(20) NOT NULL DEFAULT 0,
   `point` int(11) NOT NULL,
   `hidden` tinyint(1) NOT NULL DEFAULT 0,
   `flags` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `key` (`key`)
-) ENGINE=InnoDB AUTO_INCREMENT=[Redacted by tbls] DEFAULT CHARSET=utf8mb4
+  UNIQUE KEY `key` (`key`),
+  KEY `achievements_stat_fk` (`stat_id`),
+  CONSTRAINT `achievements_stat_fk` FOREIGN KEY (`stat_id`) REFERENCES `stats` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
 ```
 
 </details>
@@ -24,9 +27,10 @@ CREATE TABLE `achievements` (
 
 | Name | Type | Default | Nullable | Extra Definition | Children | Parents | Comment |
 | ---- | ---- | ------- | -------- | ---------------- | -------- | ------- | ------- |
-| id | bigint(20) |  | false | auto_increment | [achievement_translations](achievement_translations.md) [player_achievements](player_achievements.md) |  |  |
+| id | bigint(20) |  | false | auto_increment | [achievement_rewards](achievement_rewards.md) [achievement_translations](achievement_translations.md) [player_unlocks](player_unlocks.md) |  |  |
 | key | varchar(255) |  | false |  |  |  |  |
-| count | bigint(20) |  | false |  |  |  |  |
+| stat_id | bigint(20) | NULL | true |  |  | [stats](stats.md) |  |
+| threshold | bigint(20) | 0 | false |  |  |  |  |
 | point | int(11) |  | false |  |  |  |  |
 | hidden | tinyint(1) | 0 | false |  |  |  |  |
 | flags | int(11) | 0 | false |  |  |  |  |
@@ -35,6 +39,7 @@ CREATE TABLE `achievements` (
 
 | Name | Type | Definition |
 | ---- | ---- | ---------- |
+| achievements_stat_fk | FOREIGN KEY | FOREIGN KEY (stat_id) REFERENCES stats (id) |
 | key | UNIQUE | UNIQUE KEY key (key) |
 | PRIMARY | PRIMARY KEY | PRIMARY KEY (id) |
 
@@ -42,6 +47,7 @@ CREATE TABLE `achievements` (
 
 | Name | Definition |
 | ---- | ---------- |
+| achievements_stat_fk | KEY achievements_stat_fk (stat_id) USING BTREE |
 | PRIMARY | PRIMARY KEY (id) USING BTREE |
 | key | UNIQUE KEY key (key) USING BTREE |
 
